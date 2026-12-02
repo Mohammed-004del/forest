@@ -3,6 +3,7 @@ import { Sky } from 'three/addons/objects/Sky.js';
 import { Water } from 'three/addons/objects/Water.js';
 import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { ImprovedNoise } from 'three/addons/math/ImprovedNoise.js';
@@ -109,10 +110,10 @@ const tex = (f, srgb, rep) => {
   g.setAttribute('aMix', new THREE.BufferAttribute(mix, 1));
   g.computeVertexNormals();
   const REP = WORLD / 3.5;
-  const leaves = tex('forest_leaves_04_diff_2k.jpg', true, REP);
+  const leaves = tex('forest_leaves_04_diff_2k.webp', true, REP);
   const m = new THREE.MeshStandardMaterial({
-    map: tex('grass_ground_diff_2k.jpg', true, REP), normalMap: tex('grass_ground_nor_gl_2k.jpg', false, REP),
-    roughnessMap: tex('grass_ground_rough_2k.jpg', false, REP), vertexColors: true,
+    map: tex('grass_ground_diff_2k.webp', true, REP), normalMap: tex('grass_ground_nor_gl_2k.webp', false, REP),
+    roughnessMap: tex('grass_ground_rough_2k.webp', false, REP), vertexColors: true,
   });
   m.onBeforeCompile = (sh) => {
     sh.uniforms.uLeaves = { value: leaves };
@@ -179,7 +180,7 @@ const addCollider = (x, z, r) => { const k = ckey(x, z); if (!colliders.has(k)) 
 const pondDist = (x, z) => Math.hypot(x - POND.x, z - POND.y);
 
 // ---------- real scanned models
-const loader = new GLTFLoader();
+const loader = new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/')); // models are Draco-compressed
 const scatters = [];
 function variants(gltf) { // each top-level node is one variant; recentre it on its own base
   return gltf.scene.children.slice().sort((a, b) => a.name.localeCompare(b.name)).map((n) => {
@@ -235,7 +236,7 @@ async function buildForest() {
   scatters.push(new LodScatter(scene, near.map((n, i) => [{ mesh: close[i], far: 12 }, { mesh: n, far: 34 }, { mesh: mid[i], far: 75, shadow: false }]), trees, { radius: 10 }));
   const light = new THREE.Vector3(1.05, 1.05, 1.0);
   impNames.forEach((name, i) => {
-    const atlas = tl.load(A + 'impostors/' + name + '.png');
+    const atlas = tl.load(A + 'impostors/' + name + '.webp');
     scene.add(makeImpostors(atlas, metas[i], trees.filter((t) => t.v === i), camera.position, 75, light));
   });
 

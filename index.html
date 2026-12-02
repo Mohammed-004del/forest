@@ -47,12 +47,12 @@
     </div>
     <p class="go" id="go">استنى ثواني…</p>
     <p id="warn"></p>
-    <p class="note">التحميل حوالي 300 ميجا — محتاج كمبيوتر بكارت شاشة كويس، كيبورد وماوس.<br><a href="assets/README.txt" target="_blank" onclick="event.stopPropagation()">مصادر الموديلات والأصوات</a></p>
+    <p class="note">التحميل حوالي 70 ميجا — محتاج كمبيوتر بكارت شاشة كويس، كيبورد وماوس.<br><a href="assets/README.txt" target="_blank" onclick="event.stopPropagation()">مصادر الموديلات والأصوات</a></p>
   </div>
 </div>
 <script type="module">
   import './net.js'; // resilient downloads, before anything starts fetching
-  // phones and machines without WebGL2 can't run this: say so before downloading 300 MB
+  // phones and machines without WebGL2 can't run this: say so before downloading 70 MB
   const gl2 = !!document.createElement('canvas').getContext('webgl2');
   const touchOnly = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches;
   const warn = document.getElementById('warn'), start = () => { warn.style.display = 'none'; import('./main.js'); };

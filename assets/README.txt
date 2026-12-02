@@ -3,7 +3,7 @@ Forest assets
   fir_tree_01, fir_sapling_medium, fern_02, rock_moss_set_01/02, tree_stump_01/02,
   dead_tree_trunk, pine_roots, dry_branches_medium_01, forest_ground_04, forest_leaves_04, misty_pines.
 - Trees reduced in Blender 5.1: needles thinned + enlarged (near/mid), wood decimated.
-- impostors/*.png: Cycles renders of the full-detail trees from 8 angles (far trees).
+- impostors/*.webp: Cycles renders of the full-detail trees from 8 angles (far trees).
 - Fox: Khronos glTF-Sample-Assets (CC-BY 4.0). Stork: three.js examples.
 - More Poly Haven (CC0): shrub_02/03/04, nettle_plant, weed_plant_02, dandelion_01, grass_ground, aerial_grass_rock.
 - Grass: procedural GPU blades (grass.js), no asset.
